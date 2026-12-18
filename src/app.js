@@ -125,6 +125,10 @@ function spark(series,w=300,h=46,opt={}){const pk=peakOf(series);const X=hh=>hh/
 
 /* ---------- screen chrome ---------- */
 const phone=$('#phone');
+/* iOS standalone: use the full screen height so nothing is left empty under the tab bar */
+(function(){const sa=navigator.standalone||matchMedia('(display-mode: standalone)').matches;if(!sa)return;const de=document.documentElement;de.classList.add('pwa');
+ const fit=()=>{const port=matchMedia('(orientation: portrait)').matches;const a=screen.width,b=screen.height;const h=/iP(hone|od|ad)/.test(navigator.userAgent)?(port?Math.max(a,b):Math.min(a,b)):innerHeight;de.style.setProperty('--fullh',Math.max(h,innerHeight)+'px')};
+ fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,300))})();
 function topBar(){const m=M();return`<div class="top"><div class="brand"><img src="${LOGO_FULL}" alt="" style="height:26px;width:29px;object-fit:cover;object-position:left"><div><b>Birdseye</b><small>Companion</small></div></div>
  <button class="modesw" data-x="mode"><i class="${S.duty?'':'off'}" style="${S.duty?'':'background:var(--ink4);box-shadow:none'}"></i>${esc(m.name)}${ic('down')}</button></div>`}
 function tabBar(){const n=ALL().filter(a=>a.lvl==='act'&&!ackOf(a)).length;

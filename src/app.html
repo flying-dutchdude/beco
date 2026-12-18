@@ -27,6 +27,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 a{color:var(--cyan)}
 /* stage: full screen on phones, phone frame on bigger screens */
 #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+/* iOS home-screen web app: the layout viewport stops short of the bottom edge; size to the full screen */
+html.pwa,html.pwa body{height:var(--fullh,100vh);overflow:hidden}
+html.pwa #stage{top:0;left:0;right:0;bottom:auto;height:var(--fullh,100vh)}
 #phone{position:relative;width:100%;height:100%;background:var(--bg);overflow:hidden}
 #frameinfo{display:none}
 @media (min-width:620px) and (min-height:700px){
